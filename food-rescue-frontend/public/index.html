@@ -29,24 +29,6 @@
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
-    <script>
-      // Suppress HMR runtime error overlay
-      window.addEventListener('error', function(e) {
-        if (e.message === '[HMR] Hot Module Replacement is disabled.') {
-          e.stopImmediatePropagation();
-          var overlay = document.getElementById('webpack-dev-server-client-overlay');
-          if (overlay) overlay.style.display = 'none';
-        }
-      });
-      // Also hide the overlay container when it appears
-      var observer = new MutationObserver(function(mutations) {
-        var overlay = document.getElementById('webpack-dev-server-client-overlay');
-        if (overlay) {
-          overlay.style.display = 'none';
-        }
-      });
-      observer.observe(document.body, { childList: true, subtree: true });
-    </script>
     <!--
       This HTML file is a template.
       If you open it directly in the browser, you will see an empty page.
